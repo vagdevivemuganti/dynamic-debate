@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Debate - Create Room</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="create-room-page">
+    <div class="container">
+        <h1>🎤 Dynamic Debate</h1>
+        <p class="subtitle">Create or join a debate room</p>
+        
+        <div class="form-card">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+            </div>
+            
+            <div class="form-group">
+                <label for="room">Room ID</label>
+                <input type="text" id="room" placeholder="Enter room ID">
+            </div>
+            
+            <div class="form-group">
+                <label for="topic">Debate Topic</label>
+                <input type="text" id="topic" placeholder="Enter debate topic">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group half">
+                    <label for="limit">Participants per Team</label>
+                    <select id="limit">
+                        <option value="1">1 Player</option>
+                        <option value="2">2 Players</option>
+                        <option value="3">3 Players</option>
+                        <option value="4">4 Players</option>
+                    </select>
+                </div>
+                
+                <div class="form-group half">
+                    <label for="minutes">Debate Duration (minutes)</label>
+                    <select id="minutes">
+                        <option value="1">1 min</option>
+                        <option value="2">2 min</option>
+                        <option value="3">3 min</option>
+                        <option value="4">4 min</option>
+                        <option value="5">5 min</option>
+                        <option value="6">6 min</option>
+                        <option value="7">7 min</option>
+                        <option value="8">8 min</option>
+                        <option value="9">9 min</option>
+                        <option value="10">10 min</option>
+                        <option value="11">11 min</option>
+                        <option value="12">12 min</option>
+                        <option value="13">13 min</option>
+                        <option value="14">14 min</option>
+                        <option value="15">15 min</option>
+                        <option value="16">16 min</option>
+                        <option value="17">17 min</option>
+                        <option value="18">18 min</option>
+                        <option value="19">19 min</option>
+                        <option value="20">20 min</option>
+                        <option value="21">21 min</option>
+                        <option value="22">22 min</option>
+                        <option value="23">23 min</option>
+                        <option value="24">24 min</option>
+                        <option value="25">25 min</option>
+                        <option value="26">26 min</option>
+                        <option value="27">27 min</option>
+                        <option value="28">28 min</option>
+                        <option value="29">29 min</option>
+                        <option value="30">30 min</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Choose Your Team</label>
+                <div class="team-select">
+                    <label class="team-option">
+                        <input type="radio" name="team" value="A">
+                        <span class="team-card team-a">
+                            <strong>Team A</strong> - Pro Position
+                        </span>
+                    </label>
+                    <label class="team-option">
+                        <input type="radio" name="team" value="B">
+                        <span class="team-card team-b">
+                            <strong>Team B</strong> - Con Position
+                        </span>
+                    </label>
+                </div>
+            </div>
+            
+            <button class="join-btn" onclick="go()">🚀 Join Debate</button>
+        </div>
+    </div>
+
+<script>
+function go(){
+    const name = document.getElementById("name").value.trim();
+    const room = document.getElementById("room").value.trim();
+    const topic = document.getElementById("topic").value.trim();
+    
+    if(!name || !room || !topic) {
+        alert("Please fill in all fields!");
+        return;
+    }
+    
+    const teamEl = document.querySelector('input[name="team"]:checked');
+    const team = teamEl ? teamEl.value : "A";
+    
+    const params=new URLSearchParams({
+        name: name,
+        room: room,
+        topic: topic,
+        limit: document.getElementById("limit").value,
+        minutes: document.getElementById("minutes").value,
+        team: team
+    })
+    location="/debate?"+params
+}
+</script>
+</body>
+</html>

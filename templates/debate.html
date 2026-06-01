@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Debate - Room</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="debate-room-page">
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+
+    <div class="debate-container">
+        <header class="debate-header">
+            <h1>🎤 Dynamic Debate</h1>
+            <div class="room-info">
+                <span id="info"></span>
+                <span id="participants" class="participants-count"></span>
+            </div>
+        </header>
+
+        <div class="debate-topic">
+            <h2 id="topic-display"></h2>
+        </div>
+
+        <div class="timer-section">
+            <div class="timer-container">
+                <div class="timer-ring">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="timer-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="timer-progress" cx="50" cy="50" r="45" id="timer-circle"></circle>
+                    </svg>
+                    <div class="timer-text">
+                        <span id="timer"></span>
+                        <small>remaining</small>
+                    </div>
+                </div>
+            </div>
+            <div id="status" class="debate-status">Waiting for teams to join...</div>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-team team-a-side" id="chat-a">
+                <div class="team-header team-a-header">
+                    <span>🟢 Team A</span>
+                    <span id="count-a" class="player-count">0/</span>
+                </div>
+                <div class="messages" id="messages-a"></div>
+            </div>
+            
+            <div class="chat-team team-b-side" id="chat-b">
+                <div class="team-header team-b-header">
+                    <span>🔴 Team B</span>
+                    <span id="count-b" class="player-count">0/</span>
+                </div>
+                <div class="messages" id="messages-b"></div>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <input id="msg" placeholder="Type your argument..." onkeypress="handleKeyPress(event)">
+            <button onclick="send()">📤 Send</button>
+        </div>
+
+        <div id="result-overlay" class="result-overlay hidden">
+            <div class="result-content">
+                <h1>🏆 Debate Results</h1>
+                <div id="result" class="winner-announcement"></div>
+                <button onclick="location.reload()">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+const s=io()
+const p=new URLSearchParams(location.search)
+
+const name=p.get("name")||"Guest"
+const room=p.get("room")
+const topic=p.get("topic")
+const team=p.get("team")
+const limit=p.get("limit")
+const minutes=p.get("minutes")
+
+document.getElementById("info").innerText=`${name} | Team ${team}`
+document.getElementById("topic-display").innerText=topic
+document.getElementById("count-a").innerText=`0/${limit}`
+document.getElementById("count-b").innerText=`0/${limit}`
+document.getElementById("participants").innerText=`Room: ${room}`
+
+let totalTime = minutes * 60;
+let currentTime = totalTime;
+let isDebateStarted = false;
+
+s.emit("join",{name,room,topic,team,limit,minutes})
+
+s.on("msg",d=>{
+    const msgElem = document.createElement("div");
+    msgElem.className = `message ${d.team === 'A' ? 'msg-a' : 'msg-b'}`;
+    msgElem.innerText = d.text;
+    
+    if(d.team === "A"){
+        document.getElementById("messages-a").appendChild(msgElem);
+        document.getElementById("messages-a").scrollTop = document.getElementById("messages-a").scrollHeight;
+    } else {
+        document.getElementById("messages-b").appendChild(msgElem);
+        document.getElementById("messages-b").scrollTop = document.getElementById("messages-b").scrollHeight;
+    }
+})
+
+s.on("system",m=>{
+    const sysElem = document.createElement("div");
+    sysElem.className = "system-message";
+    sysElem.innerText = m;
+    document.getElementById(team === "A" ? "messages-a" : "messages-b").appendChild(sysElem);
+})
+
+s.on("timer",t=>{
+    currentTime = t;
+    const mins = Math.floor(t / 60);
+    const secs = t % 60;
+    document.getElementById("timer").innerText = `${mins}:${secs.toString().padStart(2, '0')}`;
+    
+    const progress = (t / totalTime) * 100;
+    const circle = document.getElementById("timer-circle");
+    const circumference = 2 * Math.PI * 45;
+    const offset = circumference - (progress / 100) * circumference;
+    circle.style.strokeDashoffset = offset;
+    
+    if(t <= 10 && t > 0) {
+        circle.classList.add("urgent");
+    }
+})
+
+s.on("start",m=>{
+    isDebateStarted = true;
+    document.getElementById("status").innerText = "🔥 Debate in Progress!";
+    document.getElementById("status").classList.add("active");
+})
+
+s.on("result",r=>{
+    document.getElementById("result-overlay").classList.remove("hidden");
+    document.getElementById("result").innerHTML = r.replace(/Winner:/g, '<strong>Winner:</strong>').replace(/Reason:/g, '<br><strong>Reason:</strong>');
+    
+    if(r.toLowerCase().includes("team a")){
+        document.getElementById("result").classList.add("winner-a");
+    } else if(r.toLowerCase().includes("team b")){
+        document.getElementById("result").classList.add("winner-b");
+    }
+})
+
+function send(){
+    const msgInput = document.getElementById("msg");
+    const msg = msgInput.value.trim();
+    if(msg && isDebateStarted){
+        s.emit("chat",{room,team,name,msg:msg})
+        msgInput.value=""
+    } else if(!isDebateStarted){
+        alert("Waiting for debate to start!");
+    }
+}
+
+function handleKeyPress(e){
+    if(e.key === "Enter"){
+        send();
+    }
+}
+</script>
+</body>
+</html>

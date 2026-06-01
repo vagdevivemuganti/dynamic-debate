@@ -1,0 +1,589 @@
+/* ============================================
+   DYNAMIC DEBATE - CSS STYLES
+   ============================================ */
+
+/* Global Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* ============================================
+   CREATE ROOM PAGE (index.html)
+   ============================================ */
+.create-room-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.create-room-page .container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.create-room-page h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #00d9ff, #00ff88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.create-room-page .subtitle {
+    color: #8892b0;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.create-room-page .form-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.create-room-page .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.create-room-page .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #00d9ff;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.create-room-page .form-group input,
+.create-room-page .form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.create-room-page .form-group input:focus,
+.create-room-page .form-group select:focus {
+    outline: none;
+    border-color: #00d9ff;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+}
+
+.create-room-page .form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.create-room-page .form-group select option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.create-room-page .form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.create-room-page .form-group.half {
+    flex: 1;
+}
+
+.create-room-page .team-select {
+    display: flex;
+    gap: 15px;
+}
+
+.create-room-page .team-option {
+    flex: 1;
+    cursor: pointer;
+}
+
+.create-room-page .team-option input {
+    display: none;
+}
+
+.create-room-page .team-card {
+    display: block;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.create-room-page .team-card.team-a {
+    background: rgba(0, 255, 136, 0.1);
+    border-color: rgba(0, 255, 136, 0.3);
+}
+
+.create-room-page .team-card.team-b {
+    background: rgba(255, 77, 77, 0.1);
+    border-color: rgba(255, 77, 77, 0.3);
+}
+
+.create-room-page .team-option input:checked + .team-card.team-a {
+    background: rgba(0, 255, 136, 0.2);
+    border-color: #00ff88;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+}
+
+.create-room-page .team-option input:checked + .team-card.team-b {
+    background: rgba(255, 77, 77, 0.2);
+    border-color: #ff4d4d;
+    box-shadow: 0 0 20px rgba(255, 77, 77, 0.4);
+}
+
+.create-room-page .join-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #00d9ff, #00ff88);
+    color: #1a1a2e;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.create-room-page .join-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 217, 255, 0.4);
+}
+
+/* ============================================
+   DEBATE ROOM PAGE (debate.html)
+   ============================================ */
+.debate-room-page {
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.debate-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.debate-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.debate-header h1 {
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, #00d9ff, #00ff88);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.debate-header .room-info {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.debate-header #info {
+    color: #00d9ff;
+    font-weight: 600;
+}
+
+.debate-header .participants-count {
+    color: #8892b0;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.debate-topic {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.debate-topic h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    display: inline-block;
+    border: 1px solid rgba(0, 217, 255, 0.3);
+}
+
+/* Timer Section */
+.timer-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.timer-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.timer-ring {
+    width: 100%;
+    height: 100%;
+}
+
+.timer-ring svg {
+    transform: rotate(-90deg);
+}
+
+.timer-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 8;
+}
+
+.timer-progress {
+    fill: none;
+    stroke: #00d9ff;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear;
+}
+
+.timer-progress.urgent {
+    stroke: #ff4d4d;
+    animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.timer-text span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.timer-text small {
+    display: block;
+    font-size: 0.7rem;
+    color: #8892b0;
+    text-transform: uppercase;
+}
+
+.debate-status {
+    padding: 10px 25px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #8892b0;
+    font-weight: 600;
+}
+
+.debate-status.active {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    animation: glow 1.5s infinite;
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.3); }
+    50% { box-shadow: 0 0 25px rgba(0, 255, 136, 0.6); }
+}
+
+/* Chat Container */
+.chat-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.chat-team {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.team-header {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.team-a-header {
+    background: rgba(0, 255, 136, 0.1);
+    color: #00ff88;
+    border-bottom: 2px solid #00ff88;
+}
+
+.team-b-header {
+    background: rgba(255, 77, 77, 0.1);
+    color: #ff4d4d;
+    border-bottom: 2px solid #ff4d4d;
+}
+
+.player-count {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.messages {
+    height: 350px;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.messages::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.messages::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.message {
+    padding: 10px 15px;
+    border-radius: 10px;
+    max-width: 85%;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.msg-a {
+    background: rgba(0, 255, 136, 0.15);
+    color: #fff;
+    align-self: flex-start;
+    border-left: 3px solid #00ff88;
+}
+
+.msg-b {
+    background: rgba(255, 77, 77, 0.15);
+    color: #fff;
+    align-self: flex-end;
+    border-right: 3px solid #ff4d4d;
+    text-align: right;
+}
+
+.system-message {
+    text-align: center;
+    color: #8892b0;
+    font-size: 0.85rem;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin: 5px 0;
+}
+
+/* Input Section */
+.input-section {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.input-section input {
+    flex: 1;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1rem;
+}
+
+.input-section input:focus {
+    outline: none;
+    border-color: #00d9ff;
+}
+
+.input-section input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input-section button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #00d9ff, #00ff88);
+    color: #1a1a2e;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.input-section button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 217, 255, 0.4);
+}
+
+/* Result Overlay */
+.result-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.5s ease;
+}
+
+.result-overlay.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.result-content {
+    text-align: center;
+    padding: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-width: 600px;
+    animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.result-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    background: linear-gradient(90deg, #ffd700, #ffaa00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.winner-announcement {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+}
+
+.winner-announcement.winner-a {
+    border: 2px solid #00ff88;
+    background: rgba(0, 255, 136, 0.1);
+}
+
+.winner-announcement.winner-b {
+    border: 2px solid #ff4d4d;
+    background: rgba(255, 77, 77, 0.1);
+}
+
+.result-content button {
+    padding: 15px 40px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #00d9ff, #00ff88);
+    color: #1a1a2e;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.result-content button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 217, 255, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .chat-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .messages {
+        height: 250px;
+    }
+}
+
+@media (max-width: 600px) {
+    .create-room-page h1 {
+        font-size: 2rem;
+    }
+    
+    .create-room-page .form-row {
+        flex-direction: column;
+    }
+    
+    .create-room-page .team-select {
+        flex-direction: column;
+    }
+    
+    .debate-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .timer-section {
+        flex-direction: column;
+    }
+    
+    .input-section {
+        flex-direction: column;
+    }
+}
